@@ -1,0 +1,35 @@
+{{- $directory := printf "media/images/%s" (strings.TrimSuffix "/" (.Get "folder")) | strings.TrimSuffix "/" -}}
+{{- $title := .Get "title" -}}
+{{- $excludedFile := .Get "exclude" | default "" -}}
+{{- $photos := slice -}}
+{{- range os.ReadDir (path.Join "assets" $directory) -}}
+  {{- if and (not .IsDir) (ne .Name $excludedFile) -}}
+    {{- with resources.Get (path.Join $directory .Name) -}}
+      {{- if eq .ResourceType "image" -}}
+        {{- $photos = $photos | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $photos -}}
+  {{- errorf "Photo gallery %q found no images in %s (%s)" $title $directory .Position -}}
+{{- end }}
+<section class="photo-gallery">
+  <h3>{{ $title }}</h3>
+  <ul class="photo-grid">
+    {{- range $index, $photo := sort $photos "Name" }}
+      {{- $preview := $photo.Fit "640x480 jpg q78" -}}
+      {{- $large := $photo.Fit "1440x1440 jpg q85" }}
+      <li>
+        <a href="{{ $large.RelPermalink }}" aria-label="{{ $title }}, photo {{ add $index 1 }} (larger view)">
+          <img src="{{ $preview.RelPermalink }}" width="{{ $preview.Width }}" height="{{ $preview.Height }}" alt="" loading="lazy" decoding="async">
+        </a>
+      </li>
+    {{- end }}
+  </ul>
+  <div class="photo-gallery-text">
+    {{- with strings.TrimSpace .Inner -}}
+      {{ $.Page.RenderString (dict "display" "block") . }}
+    {{- end -}}
+  </div>
+</section>

@@ -1,0 +1,38 @@
+{{ define "main" }}
+<article class="wrap detail{{ if .Params.writing_banner }} writing-detail{{ end }}">
+  <header class="page-header">
+    {{ with .Params.writing_banner }}
+      {{ $banner := resources.Get . }}
+      {{ if not $banner }}
+        {{ errorf "Writing banner is missing for %s" $.Path }}
+      {{ else }}
+        {{ $image := resources.Copy "writing/diary-banner.png" $banner }}
+        <div class="writing-heading">
+          <h1>{{ $.Title }}</h1>
+          <img class="writing-banner" src="{{ $image.RelPermalink }}" alt="Diary of Nethmi Muthugala" width="{{ $banner.Width }}" height="{{ $banner.Height }}" fetchpriority="high">
+        </div>
+      {{ end }}
+    {{ else }}
+      <h1>{{ .Title }}</h1>
+    {{ end }}
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    {{ with .Params.cv_pdf }}
+      {{ $pdf := resources.Get . }}
+      {{ if not $pdf }}
+        {{ errorf "CV PDF %q was not found for %s" . $.Path }}
+      {{ else }}
+        {{ $cv := resources.Copy "cv/nethmi-muthugala-cv.pdf" $pdf }}
+        <div class="cv-download">
+          <a class="button" href="{{ $cv.RelPermalink }}" download>Download CV (PDF)</a>
+          {{ with $.Params.cv_updated }}
+            <span>Updated <time datetime="{{ . | time.Format "2006-01-02" }}">{{ . | time.Format "January 2, 2006" }}</time></span>
+          {{ end }}
+        </div>
+      {{ end }}
+    {{ end }}
+  </header>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

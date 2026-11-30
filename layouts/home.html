@@ -1,0 +1,61 @@
+{{ define "main" }}
+<section class="wrap hero">
+  <div>
+    <p class="eyebrow">{{ .Params.research_areas }}</p>
+    <h1>Nethmi<br>Muthugala<span class="period">.</span></h1>
+    <p class="hero-focus">{{ .Params.research_tagline }}</p>
+    <div class="intro">{{ .Content }}</div>
+    <div class="links hero-links">
+      <a class="button" href="{{ "research/" | relURL }}">Explore My Research <span aria-hidden="true">↗</span></a>
+      <a href="{{ "cv/" | relURL }}">View My CV <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  {{ with resources.Get .Params.portrait }}
+    {{ $portrait := .Resize "720x jpg q85" }}
+    <figure class="hero-portrait">
+      <img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="Portrait of Nethmi Muthugala" fetchpriority="high">
+    </figure>
+  {{ end }}
+</section>
+<aside class="wrap feature" aria-labelledby="featured-research">
+  <div>
+    <p class="eyebrow">Featured research · AACL-IJCNLP 2026</p>
+    <h2 id="featured-research">LKValues</h2>
+    <p class="feature-subtitle">Aligning large language models with Sri Lankan societal values</p>
+  </div>
+  <div>
+    <p>Survey-grounded Sinhala and English resources for training and evaluating language models on value-sensitive questions.</p>
+    <div class="links">
+      <a href="https://aclanthology.org/2026.aacl-long.118/">Read the paper <span aria-hidden="true">↗</span></a>
+      <a href="https://huggingface.co/datasets/Nethmi14/LKValues">Dataset <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</aside>
+<section class="wrap highlights" aria-labelledby="highlights">
+  <h2 id="highlights">Selected Highlights</h2>
+  <div class="highlight-grid">
+    <article>
+      <p class="eyebrow">2026 · Research service</p>
+      <h3><a href="{{ "research/#plurva-llm" | relURL }}">PlurVA-LLM Workshop</a></h3>
+      <p>Student organizer and co-author of the shared-task findings on value alignment across China, Indonesia, and Sri Lanka.</p>
+    </article>
+    <article>
+      <p class="eyebrow">2024–2025 · Speaking</p>
+      <h3><a href="{{ "beyond-research/#speaking-and-communication" | relURL }}">Toastmasters Area Director</a></h3>
+      <p>Supported clubs and members in public speaking and leadership development in District 42.</p>
+    </article>
+    <article>
+      <p class="eyebrow">2020 · Recognition</p>
+      <h3><a href="{{ "beyond-research/#awards-and-recognition" | relURL }}">NASA Space Apps Sri Lanka</a></h3>
+      <p>First place in Sri Lanka and a global nomination at the NASA Space Apps Challenge.</p>
+    </article>
+  </div>
+</section>
+<section class="wrap home-writing" aria-labelledby="home-writing">
+  <div>
+    <h2 id="home-writing">Writing &amp; Outreach</h2>
+    <p>Personal Essays on studying abroad and reflections on making AI research accessible.</p>
+  </div>
+  <a href="{{ "writing/" | relURL }}">Explore my writing <span aria-hidden="true">→</span></a>
+</section>
+{{ end }}

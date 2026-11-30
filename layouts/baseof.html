@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Locale | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ .Site.Title }}</title>
+  <meta name="description" content="{{ .Description | default .Site.Params.hugoblox.identity.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="stylesheet" href="{{ "css/portfolio.css" | relURL }}?v={{ os.ReadFile "static/css/portfolio.css" | crypto.SHA256 | strings.Truncate 12 "" }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="{{ .Site.Home.RelPermalink }}">Nethmi Muthugala</a>
+      <nav aria-label="Main navigation">
+        {{ range .Site.Menus.main }}
+          <a href="{{ .URL | relURL }}"{{ if eq ($.RelPermalink | strings.TrimSuffix "/") (.URL | relURL | strings.TrimSuffix "/") }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" data-pagefind-body>
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© {{ now.Year }} Nethmi Muthugala</p>
+      <div class="links">
+        <a href="mailto:nethmimuth@tju.edu.cn">Email</a>
+        <a href="https://www.linkedin.com/in/nethmim/">LinkedIn</a>
+        <a href="https://github.com/NextME14">GitHub</a>
+        <a href="https://linktr.ee/NethmiMuthugala">Linktree</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
